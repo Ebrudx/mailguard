@@ -1,0 +1,33 @@
+# ── Modeller (Hugging Face Hub'dan indirilir, git'e girmez) ──
+models/
+*.pkl
+*.safetensors
+
+# ── Veri (ham veri setleri repoya yüklenmez) ──
+data/*
+!data/README.md
+!data/sample_emails.csv
+
+# ── Ortam / sırlar ──
+.env
+.venv/
+venv/
+env/
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Jupyter ──
+.ipynb_checkpoints/
+
+# ── Editör / işletim sistemi ──
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
