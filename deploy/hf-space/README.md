@@ -18,4 +18,4 @@ Paste an email (English or Turkish) to get an overall threat score, the attack t
 - Turkish emails: rule-based analysis.
 - Runs on a free CPU: the first request after start-up is slower while the models load.
 
-Source code, results and known limitations: GITHUB_REPO_LINKI_EKLENECEK
+Source code, results and known limitations: https://github.com/Ebrudx/mailguard

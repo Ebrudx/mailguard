@@ -4,7 +4,7 @@
 
 [![Python](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![tests](https://github.com/GITHUB_KULLANICI/REPO_ADI/actions/workflows/tests.yml/badge.svg)](https://github.com/GITHUB_KULLANICI/REPO_ADI/actions/workflows/tests.yml)
+[![tests](https://github.com/Ebrudx/mailguard/actions/workflows/tests.yml/badge.svg)](https://github.com/Ebrudx/mailguard/actions/workflows/tests.yml)
 
 **Canlı Demo:** SPACE_LINKI_EKLENECEK
 
@@ -234,8 +234,8 @@ Etiketli CEO Fraud e-postaları içeren hazır bir veri seti kullanılmadı. CEO
 ### 1. Yerel kurulum (Python 3.11)
 
 ```bash
-git clone https://github.com/GITHUB_KULLANICI/REPO_ADI.git
-cd REPO_ADI
+git clone https://github.com/Ebrudx/mailguard.git
+cd mailguard
 
 python -m venv .venv
 # Windows:      .venv\Scripts\activate

@@ -13,7 +13,7 @@ base_model: distilbert/distilbert-base-multilingual-cased
 
 # MailGuard models
 
-Trained models used by the MailGuard email security application. They are loaded by `app/predictor.py` from the source repository: GITHUB_REPO_LINKI_EKLENECEK
+Trained models used by the MailGuard email security application. They are loaded by `app/predictor.py` from the source repository: https://github.com/Ebrudx/mailguard
 
 | File | Description |
 |---|---|
