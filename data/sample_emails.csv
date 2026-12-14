@@ -1,0 +1,33 @@
+id,language,label,label_name,subject,sender_email,email_text,source
+1,en,0,Normal,,,"Hi team, please find attached the meeting agenda for tomorrow's quarterly
+review. Let me know if you have any questions.",readme
+2,tr,0,Normal,Toplantı,,"Merhaba, yarınki toplantıya katılabilir misin?",nb4
+3,en,0,Normal,Lunch on Friday,alex@example.com,"Hey, are we still on for lunch this Friday? The new place near the office opens at noon. Let me know what works for you.",synthetic
+4,en,0,Normal,Q3 report draft,finance-team@example.org,"Hello all, the first draft of the Q3 report is in the shared folder. Please add your comments by Wednesday so we can finalize it next week. Thanks!",synthetic
+5,tr,0,Normal,Proje sunumu,ayse@example.com,"Merhaba, proje sunumunun son halini ekte gönderiyorum. Perşembe günü saat 14:00 için toplantı odasını ayırttım. Görüşmek üzere.",synthetic
+6,tr,0,Normal,Kargo bilgilendirme,destek@example.com,Siparişiniz hazırlanmıştır ve iki iş günü içinde kargoya verilecektir. Sipariş durumunu hesabınızdaki Siparişlerim sayfasından takip edebilirsiniz.,synthetic
+7,en,1,Phishing,,,"Your account has been suspended. Click here immediately to verify your
+credentials: http://secure-login-update.example/verify
+Failure to respond within 24 hours will result in permanent account closure.",readme
+8,tr,1,Phishing,,,"Hesabınız güvenlik ihlali nedeniyle askıya alındı. Şifrenizi sıfırlamak için
+buraya tıklayın: http://guvenli-giris.example/dogrula
+24 saat içinde işlem yapmazsanız hesabınız kalıcı olarak silinecektir.",readme
+9,tr,1,Phishing,Hesabınız Kapatılıyor,,"ACİL! Banka hesabınız askıya alındı. Şifrenizi güncelleyin, buraya tıklayın.",nb4
+10,en,1,Phishing,Account Suspended,,Your account has been suspended. Click here to verify: http://secure-login.example/verify,nb4
+11,en,1,Phishing,Card locked,security@bank-alerts.example,Your card has been locked. Call our security team now at +1 (800) 555-0199 to unlock it and confirm your details.,synthetic
+12,tr,1,Phishing,Ödül kazandınız!,kampanya@firsat.example,Tebrikler! Çekilişte 5.000 TL para ödülü kazandınız. Ödülünüzü almak için son gün bugün; kart bilgilerinizi girmek için linke tıklayın: http://odul-al.example,synthetic
+13,en,2,Nigerian Fraud,,,"I am Dr. John Doe, former Minister of Finance. I have
+$45.5 million USD in a dormant fund account. I need a foreign account
+beneficiary. You will receive 30% commission for this confidential business.",readme
+14,en,2,Nigerian Fraud,Business Proposal,,"I am Dr. John, former Minister. I have $45 million inheritance fund. 30% commission for your assistance.",nb4
+15,en,2,Nigerian Fraud,Urgent assistance needed,barrister.doe@example.org,"Dear friend, I am a barrister representing a deceased client who left a consignment worth 12 million dollars with no next of kin. I propose that you stand as the beneficiary and we share the fund. This transaction is risk-free.",synthetic
+16,en,2,Nigerian Fraud,Confidential proposal,prince.x@example.net,Greetings. I am a prince seeking a trusted partner to transfer 18.5 million USD to a foreign account. You will receive a percentage of 25 for your help. Please reply with your full name and bank details.,synthetic
+17,tr,2,Nigerian Fraud,Gizli iş teklifi,,"Sayın dostum, ben eski bir bakanın danışmanıyım. Yurt dışındaki 25 milyon dolar mirası transfer etmek için güvenilir ortak arıyorum. Size yüzde 30 komisyon ödenecektir.",synthetic
+18,tr,2,Nigerian Fraud,Miras hakkında,avukat@example.org,"Merhaba, vefat eden müvekkilimin 8 milyon dolar değerindeki servetinin tek varisi olarak sizi belirledik. Yabancı fon transferi için güvenilir ortak olmanızı ve komisyon karşılığında yardımınızı rica ediyoruz.",synthetic
+19,en,3,CEO Fraud,,,"Hi, this is the CEO. I need you to urgently wire $50,000 to our new vendor
+account today. This is confidential, do not discuss with anyone.",readme
+20,en,3,CEO Fraud,Secret Deal,ceo@example.com,"URGENT: Wire $50,000 immediately. Keep confidential. Do not tell anyone.",nb4
+21,en,3,CEO Fraud,Quick favor,director@example.com,"Are you at your desk? I'm in a board meeting and can't talk. I need you to process a wire transfer for an acquisition today, asap. Keep this between us until it is announced.",synthetic
+22,en,3,CEO Fraud,Invoice payment,president@example.com,"Please authorize the attached invoice payment to the new supplier bank account immediately. This is a sensitive matter, do not forward this email. I will explain later.",synthetic
+23,tr,3,CEO Fraud,Acil ödeme,genelmudur@example.com,"Merhaba, ben genel müdür. Şu an toplantıdayım, telefonla ulaşamazsın. Bugün tedarikçiye 120.000 TL havale yapman gerekiyor, IBAN bilgisini birazdan ileteceğim. Bu konuyu gizli tut, kimseye söyleme.",synthetic
+24,tr,3,CEO Fraud,Gizli,direktor@example.com,"Yönetim kurulu adına özel bir satın alma işlemi yürütüyoruz. Ödeme yap ve dekontu bana gönder, bekletme. Bu bilgiyi sır olarak tut.",synthetic
