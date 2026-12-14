@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>E-Posta Güvenlik Analizörü</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070b14;--card:#0d1426;--card2:#111827;
+      --border:#1e2d4a;--border2:#253650;
+      --acc:#6366f1;--acc2:#818cf8;
+      --danger:#ef4444;--warn:#f59e0b;--ok:#10b981;--info:#06b6d4;
+      --text:#e2e8f0;--muted:#64748b;--muted2:#94a3b8;
+      --grad:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;line-height:1.6}
+    a{color:var(--acc2);text-decoration:none}
+
+    .hero{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);padding:48px 24px 36px;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236366f1' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+    .hero-shield{font-size:3rem;margin-bottom:12px;filter:drop-shadow(0 0 20px rgba(99,102,241,.6))}
+    .hero h1{font-family:'Space Mono',monospace;font-size:clamp(1.4rem,4vw,2rem);background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+    .hero p{color:var(--muted2);font-size:.95rem;margin-bottom:16px}
+    .hero-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+    .badge{background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3);color:var(--acc2);padding:4px 12px;border-radius:20px;font-size:.72rem;font-family:'Space Mono',monospace}
+
+    /* Info kartları - native details/summary */
+    .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;max-width:960px;margin:28px auto 0;padding:0 20px}
+    details.info-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    details.info-card summary{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;user-select:none;list-style:none;transition:background .2s}
+    details.info-card summary::-webkit-details-marker{display:none}
+    details.info-card summary:hover{background:rgba(99,102,241,.08)}
+    .info-header-left{display:flex;align-items:center;gap:10px}
+    .info-icon{font-size:1.3rem}
+    .info-title{font-weight:600;font-size:.9rem}
+    .info-arrow{color:var(--muted);font-size:.8rem;transition:transform .3s}
+    details[open].info-card .info-arrow{transform:rotate(180deg)}
+    .info-body{padding:0 18px 16px}
+    .info-body p{color:var(--muted2);font-size:.85rem;line-height:1.7}
+    .info-body strong{color:var(--acc2)}
+    .info-tip{background:rgba(6,182,212,.08);border-left:3px solid var(--info);padding:8px 12px;border-radius:0 6px 6px 0;margin-top:10px;font-size:.8rem;color:var(--info)}
+
+    .wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px}
+    .card-title{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:20px}
+    .form-group{margin-bottom:16px}
+    .form-group label{display:flex;align-items:center;gap:6px;font-size:.83rem;color:var(--muted2);margin-bottom:6px;font-weight:500}
+    .tooltip-icon{background:var(--border2);border-radius:50%;width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;cursor:help;color:var(--muted2);position:relative}
+    .tooltip-icon:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1e293b;color:var(--text);padding:6px 10px;border-radius:6px;font-size:.75rem;white-space:nowrap;pointer-events:none;z-index:100;border:1px solid var(--border2);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+    input,textarea{width:100%;background:#0a0f1e;border:1px solid var(--border2);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:.9rem;transition:border-color .2s,box-shadow .2s}
+    input:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+    textarea{min-height:140px;resize:vertical}
+    .hint{font-size:.75rem;color:var(--muted);margin-top:4px}
+    .btn{width:100%;padding:14px;background:var(--grad);border:none;border-radius:10px;color:#fff;font-family:'Space Mono',monospace;font-size:.9rem;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:opacity .2s,transform .1s}
+    .btn:hover{opacity:.9}
+    .btn:active{transform:scale(.99)}
+    .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+    .loading{display:none;text-align:center;padding:40px;color:var(--muted2)}
+    .spin-ring{width:44px;height:44px;border:3px solid var(--border2);border-top-color:var(--acc);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 14px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    #results{display:none}
+    .score-card{background:linear-gradient(135deg,#0d1426 0%,#141d35 100%);border:1px solid var(--border);border-radius:16px;padding:32px 24px;text-align:center;margin-bottom:20px;position:relative;overflow:hidden}
+    .score-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent 0%,rgba(99,102,241,.03) 50%,transparent 100%);animation:rotate 8s linear infinite;pointer-events:none}
+    @keyframes rotate{to{transform:rotate(360deg)}}
+    .score-num{font-family:'Space Mono',monospace;font-size:clamp(3rem,10vw,5rem);font-weight:700;line-height:1;transition:color .5s}
+    .score-level{font-size:.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-top:6px;transition:color .5s}
+    .score-bar-wrap{background:#1e293b;border-radius:20px;height:8px;margin:18px auto;max-width:320px;overflow:hidden}
+    .score-bar{height:100%;border-radius:20px;transition:width 1s ease,background .5s}
+    .attack-type{display:none;margin:12px auto 0;width:fit-content;padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:600;letter-spacing:.5px;border:1px solid currentColor}
+    .rec-box{border-radius:10px;padding:14px 18px;font-size:.88rem;line-height:1.6;font-weight:500;margin-top:14px;transition:all .5s}
+
+    @keyframes pulse-glow{0%,100%{text-shadow:0 0 10px #ef4444,0 0 20px #ef4444}50%{text-shadow:0 0 20px #ef4444,0 0 40px #ef4444,0 0 60px #ef4444}}
+    .glow-critical{animation:pulse-glow 1.5s infinite}
+
+    /* 3 sütunlu grid */
+    .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px}
+    .metric{background:#0a0f1e;border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+    .metric-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+    .metric-val{font-family:'Space Mono',monospace;font-size:1.3rem;font-weight:700}
+    .metric-sub{font-size:.75rem;color:var(--muted);margin-top:3px}
+
+    .flags{list-style:none}
+    .flag-item{padding:12px 0;border-bottom:1px solid var(--border)}
+    .flag-item:last-child{border-bottom:none}
+    .flag-main{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:500}
+    .flag-dot{width:8px;height:8px;border-radius:50%;background:var(--warn);flex-shrink:0}
+    .flag-dot.critical{background:var(--danger)}
+    .flag-explain{font-size:.78rem;color:var(--muted);margin-top:4px;padding-left:18px;line-height:1.5}
+
+    .action-box{border-radius:12px;padding:18px 20px;margin-top:0}
+    .action-box h3{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+    .action-list{list-style:none}
+    .action-list li{display:flex;align-items:flex-start;gap:8px;font-size:.87rem;padding:5px 0;color:var(--muted2);line-height:1.5}
+    .action-list li::before{content:'→';color:currentColor;opacity:.7;flex-shrink:0;margin-top:1px}
+
+    .nlp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+    .nlp-item{background:#0a0f1e;border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center}
+    .nlp-val{font-family:'Space Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--acc2)}
+    .nlp-lbl{font-size:.72rem;color:var(--muted);margin-top:3px}
+
+    @media(max-width:768px){.grid3{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}}
+    @media(min-width:769px) and (max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-shield">🛡️</div>
+  <h1>E-Posta Güvenlik Analizörü</h1>
+  <p>Yapay Zeka Destekli Phishing · CEO Fraud · Nigerian Fraud Tespiti</p>
+  <div class="hero-badges">
+    <span class="badge">DistilBERT</span>
+    <span class="badge">TF-IDF</span>
+    <span class="badge">Graf Anomali</span>
+    <span class="badge">Türkçe (kural tabanlı)</span>
+  </div>
+</div>
+
+<div class="info-grid">
+  <details class="info-card">
+    <summary>
+      <div class="info-header-left"><span class="info-icon">📧</span><span class="info-title">Phishing (Oltalama) Nedir?</span></div>
+      <span class="info-arrow">▼</span>
+    </summary>
+    <div class="info-body">
+      <p>Phishing, saldırganların <strong>güvenilir bir kurum</strong> (banka, Google vb.) gibi davranarak kişisel bilgilerinizi, şifrelerinizi veya finansal verilerinizi <strong>çalmaya çalıştığı</strong> bir siber saldırı türüdür.</p>
+      <p style="margin-top:8px">Genellikle sahte bir link içerir ve size acil bir durum yaratarak hızlı hareket etmenizi ister.</p>
+      <div class="info-tip">💡 Bir banka size e-posta ile şifrenizi asla sormaz.</div>
+    </div>
+  </details>
+  <details class="info-card">
+    <summary>
+      <div class="info-header-left"><span class="info-icon">👔</span><span class="info-title">CEO Fraud / BEC Nedir?</span></div>
+      <span class="info-arrow">▼</span>
+    </summary>
+    <div class="info-body">
+      <p>CEO Fraud, saldırganların şirketin <strong>CEO'su veya üst yöneticisi gibi davranarak</strong> çalışanları acele para transferi veya hassas bilgi paylaşımına yönlendirdiği saldırıdır.</p>
+      <p style="margin-top:8px">Genellikle "gizli tut", "hemen yap", "kimseye söyleme" ifadeleri içerir. Yıllık <strong>50+ milyar $</strong> zarara yol açmaktadır.</p>
+      <div class="info-tip">💡 Acil para talebi e-postalarını telefon ile doğrulayın.</div>
+    </div>
+  </details>
+  <details class="info-card">
+    <summary>
+      <div class="info-header-left"><span class="info-icon">🌍</span><span class="info-title">Nigerian Fraud / Avans Dolandırıcılığı</span></div>
+      <span class="info-arrow">▼</span>
+    </summary>
+    <div class="info-body">
+      <p>Büyük bir miras veya servete ortak olmanızı teklif ederek küçük bir <strong>"avans ödemesi"</strong> isteyen dolandırıcılık türüdür.</p>
+      <p style="margin-top:8px">"Prens", "bakan" veya "devlet yetkilisi" kimlikleri kullanan saldırganlar tarafından gönderilir.</p>
+      <div class="info-tip">💡 Tanımadığınız birinin büyük para vaat etmesi kırmızı bayraktır.</div>
+    </div>
+  </details>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="card-title">E-Posta Analizi</div>
+    <div class="form-group">
+      <label>Gönderici E-posta <span class="tooltip-icon" data-tip="Gönderici biliniyorsa girin — sistem ağda anomali tarar">?</span></label>
+      <input type="email" id="snd" placeholder="ornek@sirket.com">
+    </div>
+    <div class="form-group">
+      <label>Konu <span class="tooltip-icon" data-tip="E-posta konu satırı">?</span></label>
+      <input type="text" id="sub" placeholder="E-posta konusu...">
+    </div>
+    <div class="form-group">
+      <label>E-posta İçeriği</label>
+      <textarea id="body" placeholder="E-posta metnini buraya yapıştırın... (Türkçe ve İngilizce destekleniyor)"></textarea>
+      <div class="hint">Ctrl+Enter ile hızlıca analiz edebilirsiniz</div>
+    </div>
+    <button class="btn" id="btn">🔍 ANALİZ ET</button>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="spin-ring"></div>
+    <div>Yapay zekâ analiz ediyor...</div>
+    <div style="font-size:.8rem;color:var(--muted);margin-top:6px">DistilBERT + Graf Anomali taraması</div>
+  </div>
+
+  <div id="results">
+    <div class="score-card">
+      <div class="score-num" id="sc">—</div>
+      <div class="score-level" id="lvl">—</div>
+      <div class="attack-type" id="atk"></div>
+      <div class="score-bar-wrap"><div class="score-bar" id="bar" style="width:0"></div></div>
+      <div class="rec-box" id="rec"></div>
+    </div>
+
+    <!-- 3 analiz kartı -->
+    <div class="grid3">
+      <div class="card">
+        <div class="card-title">📧 Phishing Analizi</div>
+        <div class="metric"><div class="metric-lbl">Phishing Olasılığı</div><div class="metric-val" id="pp">—</div><div class="metric-sub">0 = güvenli, 1 = kesinlikle phishing</div></div>
+        <br>
+        <div class="metric"><div class="metric-lbl">Risk Seviyesi</div><div class="metric-val" id="pr" style="font-size:.9rem">—</div></div>
+        <p id="pdesc" style="font-size:.77rem;color:var(--muted);margin-top:12px;line-height:1.6">DistilBERT + TF-IDF ensemble modeli ile phishing örüntüsü değerlendiriliyor.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">🌍 Nigerian Fraud Analizi</div>
+        <div class="metric"><div class="metric-lbl">Nigerian Fraud Olasılığı</div><div class="metric-val" id="np">—</div><div class="metric-sub">Avans dolandırıcılığı örüntüsü</div></div>
+        <br>
+        <div class="metric"><div class="metric-lbl">Risk Seviyesi</div><div class="metric-val" id="nr" style="font-size:.9rem">—</div></div>
+        <p style="font-size:.77rem;color:var(--muted);margin-top:12px;line-height:1.6">Büyük para vaadi, miras, komisyon ve yabancı fon transferi örüntülerini tespit eder.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">👔 CEO Fraud Analizi</div>
+        <div class="metric"><div class="metric-lbl">CEO Fraud Olasılığı</div><div class="metric-val" id="cp">—</div><div class="metric-sub">NLP + Enron iletişim ağı özellikleri</div></div>
+        <br>
+        <div class="metric"><div class="metric-lbl">Anomalı Gönderici</div><div class="metric-val" id="ca" style="font-size:.9rem">—</div><div class="metric-sub" id="ca-sub"></div></div>
+        <p style="font-size:.77rem;color:var(--muted);margin-top:12px;line-height:1.6">Random Forest + Isolation Forest, 250K Enron e-postasıyla gönderici davranışını karşılaştırıyor.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚩 Tespit Edilen Tehdit Göstergeleri</div>
+      <ul class="flags" id="fl"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔬 NLP Özellik Analizi</div>
+      <div class="nlp-grid" id="ng"></div>
+    </div>
+
+    <div class="action-box" id="action-box">
+      <h3>💡 Ne Yapmalısınız?</h3>
+      <ul class="action-list" id="action-list"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = window.location.origin;
+
+const FLAG_EXP = {
+  'Aciliyet ifadesi tespit edildi': 'Saldırganlar kurbanı düşünmeden harekete geçirmek için yapay acele hissi yaratır. Meşru kuruluşlar e-posta ile acil ödeme talep etmez.',
+  'Gizlilik talebi tespit edildi': 'Meşru iş talepleri gizlilik gerektirmez. "Kimseye söyleme" ifadeleri sosyal mühendislik taktiğidir.',
+  'Para transferi isteği tespit edildi': 'E-posta yoluyla gelen ani para transfer talepleri büyük risk taşır. Her zaman telefon ile doğrulayın.',
+  'Üst yönetici referansı kullanılmış': 'CEO veya yönetici adı kullanmak, kurbanı sorgulamadan boyun eğdirmek için yaygın bir BEC taktiğidir.',
+  'Gönderici ağda anomalı davranış sergiliyor': 'Gönderici, 250K Enron e-postasından öğrenilen normal iletişim ağı örüntülerine uymayan davranış gösteriyor.',
+  'Türkçe phishing kalıpları tespit edildi': 'E-posta, Türkçe oltalama e-postalarında sıkça kullanılan kelime ve ifadeler içeriyor.',
+  'Nijeryalı dolandırıcılık kalıpları tespit edildi': 'Miras, servet veya büyük para transferi vaat eden içerik — klasik avans dolandırıcılığı işareti.',
+  'Aşırı büyük harf kullanımı': 'Aşırı büyük harf dikkat çekme ve baskı yaratma amacıyla kullanılan bir manipülasyon taktiğidir.',
+  'Aşırı ünlem işareti': 'Fazla ünlem işareti yapay aciliyet ve panik yaratmak için kullanılır.',
+};
+
+const ACTIONS = {
+  'KRİTİK TEHDİT': ['Bu e-postayı hemen silin ve çöp kutusunu boşaltın','Hiçbir bağlantıya veya eke tıklamayın','IT güvenlik ekibinize derhal bildirin','Tıkladıysanız şifrelerinizi acilen değiştirin'],
+  'YÜKSEK RİSK'  : ['Bu e-posta yüksek olasılıkla sahte — linklere tıklamayın','Göndericinin gerçekliğini telefon ile doğrulayın','IT departmanınıza bildirin'],
+  'ORTA RİSK'    : ['E-postanın gerçek olup olmadığını doğrulayın','Gönderici adresini dikkatlice kontrol edin','Beklenmedik bir talepse IT departmanınıza danışın'],
+  'DÜŞÜK RİSK'   : ['E-posta düşük riskli görünüyor, yine de dikkatli olun','Tanımadığınız göndericilerden gelen ekleri açmayın'],
+  'GÜVENLİ'      : ['Bu e-posta güvenli görünüyor','Şüphe durumunda güvenlik ekibinize danışabilirsiniz'],
+};
+
+const COLORS = {
+  'KRİTİK TEHDİT':'var(--danger)','YÜKSEK RİSK':'#f97316',
+  'ORTA RİSK':'var(--warn)','DÜŞÜK RİSK':'var(--info)','GÜVENLİ':'var(--ok)',
+  'NORMAL':'var(--ok)',
+};
+const BG_COLORS = {
+  'KRİTİK TEHDİT':'rgba(239,68,68,.1)','YÜKSEK RİSK':'rgba(249,115,22,.1)',
+  'ORTA RİSK':'rgba(245,158,11,.1)','DÜŞÜK RİSK':'rgba(6,182,212,.1)','GÜVENLİ':'rgba(16,185,129,.1)',
+};
+
+function countUp(el, target, dur) {
+  let start = 0;
+  const step = target / (dur / 16);
+  const timer = setInterval(function(){
+    start = Math.min(start + step, target);
+    el.textContent = start.toFixed(1) + '%';
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+
+async function run() {
+  const body = document.getElementById('body').value.trim();
+  if (!body) { alert('Lütfen e-posta içeriğini girin.'); return; }
+  document.getElementById('btn').disabled = true;
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+  try {
+    const r = await fetch(API + '/analyze', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        email_text  : body,
+        sender_email: document.getElementById('snd').value.trim(),
+        subject     : document.getElementById('sub').value.trim()
+      })
+    });
+    const d = await r.json();
+    if (d.error) { alert('Hata: ' + d.error); return; }
+    render(d);
+  } catch(e) { alert('Sunucu hatası: ' + e.message); }
+  finally {
+    document.getElementById('btn').disabled = false;
+    document.getElementById('loading').style.display = 'none';
+  }
+}
+
+function render(d) {
+  const s     = d.overall_threat_score;
+  const level = d.overall_risk_level;
+  const c     = COLORS[level] || 'var(--muted)';
+  const bg    = BG_COLORS[level] || 'rgba(100,116,139,.1)';
+
+  const scEl = document.getElementById('sc');
+  scEl.style.color = c;
+  scEl.classList.toggle('glow-critical', level === 'KRİTİK TEHDİT');
+  countUp(scEl, s * 100, 800);
+
+  const lvlEl = document.getElementById('lvl');
+  lvlEl.textContent = level;
+  lvlEl.style.color = c;
+
+  const atk = document.getElementById('atk');
+  if (d.attack_type) {
+    atk.textContent = 'Saldırı türü: ' + d.attack_type;
+    atk.style.color = c;
+    atk.style.display = 'block';
+  } else {
+    atk.style.display = 'none';
+  }
+
+  const bar = document.getElementById('bar');
+  setTimeout(function(){ bar.style.width = (s*100)+'%'; bar.style.background = c; }, 100);
+
+  const rec = document.getElementById('rec');
+  rec.textContent = d.recommendation;
+  rec.style.cssText = 'background:'+bg+';color:'+c+';border:1px solid '+c+'33';
+
+  // Phishing
+  const ph = d.phishing_analysis;
+  const pp = document.getElementById('pp');
+  pp.textContent = (ph.phishing_probability * 100).toFixed(1) + '%';
+  pp.style.color = COLORS[ph.risk_level] || c;
+  document.getElementById('pr').textContent = ph.risk_level;
+  document.getElementById('pr').style.color = pp.style.color;
+  document.getElementById('pdesc').textContent = d.language === 'tr'
+    ? 'Türkçe metinler kural tabanlı sistemle analiz edilir.'
+    : 'DistilBERT + TF-IDF ensemble modeli ile phishing örüntüsü değerlendiriliyor.';
+
+  // Nigerian Fraud
+  if (d.nigerian_fraud_analysis) {
+    const nf = d.nigerian_fraud_analysis;
+    const np = document.getElementById('np');
+    np.textContent = (nf.probability * 100).toFixed(1) + '%';
+    np.style.color = COLORS[nf.risk_level] || c;
+    document.getElementById('nr').textContent = nf.risk_level;
+    document.getElementById('nr').style.color = np.style.color;
+  }
+
+  // CEO Fraud
+  const cf = d.ceo_fraud_analysis;
+  const cp = document.getElementById('cp');
+  cp.textContent = (cf.ceo_fraud_probability * 100).toFixed(1) + '%';
+  cp.style.color = COLORS[cf.risk_level] || c;
+  const ca = document.getElementById('ca');
+  ca.innerHTML = cf.is_anomalous_sender ? '⚠️ EVET' : '✅ HAYIR';
+  ca.style.color = cf.is_anomalous_sender ? 'var(--danger)' : 'var(--ok)';
+  document.getElementById('ca-sub').textContent =
+    cf.sender_in_network ? 'Gönderici Enron ağında tanımlı' : 'Gönderici ağda kayıtlı değil';
+
+  // Bayraklar
+  const fl = document.getElementById('fl');
+  if (!d.detected_flags || d.detected_flags.length === 0) {
+    fl.innerHTML = '<li class="flag-item"><div class="flag-main"><span style="color:var(--ok)">✅</span> Tehdit göstergesi bulunamadı — e-posta temiz görünüyor</div></li>';
+  } else {
+    fl.innerHTML = d.detected_flags.map(function(f){
+      const isCrit = f.indexOf('transfer') > -1 || f.indexOf('anomal') > -1;
+      const exp    = FLAG_EXP[f] || '';
+      return '<li class="flag-item"><div class="flag-main"><span class="flag-dot'+(isCrit?' critical':'')+'"></span>'+f+'</div>'+(exp?'<div class="flag-explain">'+exp+'</div>':'')+'</li>';
+    }).join('');
+  }
+
+  // NLP grid
+  const nl = d.nlp_features;
+  const nlpItems = [
+    ['URL Sayısı',       nl.url_count],
+    ['E-posta Sayısı',   nl.email_count],
+    ['Büyük Harf Oranı', (nl.caps_ratio*100).toFixed(1)+'%'],
+    ['Ünlem Sayısı',     nl.exclamation_count],
+    ['Kelime Sayısı',    nl.word_count],
+    ['CEO KW Skoru',     nl.ceo_fraud_keyword_score != null ? nl.ceo_fraud_keyword_score : 'N/A'],
+  ];
+  document.getElementById('ng').innerHTML = nlpItems.map(function(item){
+    return '<div class="nlp-item"><div class="nlp-val">'+item[1]+'</div><div class="nlp-lbl">'+item[0]+'</div></div>';
+  }).join('');
+
+  // Öneriler
+  const ab = document.getElementById('action-box');
+  ab.style.cssText = 'background:'+bg+';border:1px solid '+c+'33;border-radius:12px;padding:18px 20px;color:'+c;
+  const actions = ACTIONS[level] || ACTIONS['DÜŞÜK RİSK'];
+  document.getElementById('action-list').innerHTML = actions.map(function(a){
+    return '<li>'+a+'</li>';
+  }).join('');
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('btn').addEventListener('click', run);
+document.getElementById('body').addEventListener('keydown', function(e){
+  if (e.ctrlKey && e.key === 'Enter') run();
+});
+</script>
+</body></html>
