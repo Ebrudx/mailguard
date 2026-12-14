@@ -6,10 +6,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![tests](https://github.com/Ebrudx/mailguard/actions/workflows/tests.yml/badge.svg)](https://github.com/Ebrudx/mailguard/actions/workflows/tests.yml)
 
-**Canlı Demo:** SPACE_LINKI_EKLENECEK
-
-<!-- Demo GIF: assets/demo.gif dosyasını ekleyip aşağıdaki satırın yorumunu kaldırın -->
-<!-- ![MailGuard demo](assets/demo.gif) -->
+<!-- Demo GIF: kaydı assets/demo.gif olarak kaydedip aşağıdaki satırın yorumunu kaldırın -->
+<!-- <p align="center"><img src="assets/demo.gif" alt="MailGuard web arayüzü bir phishing e-postasını analiz ediyor" width="800"></p> -->
 
 🇬🇧 English: [README.md](README.md)
 
@@ -19,7 +17,7 @@ Bilgisayar Mühendisliği Bitirme Projesi — Nevşehir Hacı Bektaş Veli Üniv
 
 ## Proje Özeti
 
-MailGuard, üç tür e-posta saldırısını tespit eden uçtan uca bir sistemdir. Modeller dört Google Colab notebook'unda geliştirildi; eğitilen modeller, yerelde, Docker'da veya Hugging Face Spaces'te çalışan bağımsız bir Flask uygulaması ve tek sayfalık web arayüzü üzerinden sunulur.
+MailGuard, üç tür e-posta saldırısını tespit eden uçtan uca bir sistemdir. Modeller dört Google Colab notebook'unda geliştirildi; eğitilen modeller, yerelde veya Docker'da çalışan bağımsız bir Flask uygulaması ve tek sayfalık web arayüzü üzerinden sunulur.
 
 | Tehdit | Yöntem | Test sonucu |
 |---|---|---|
@@ -51,7 +49,7 @@ MailGuard/
 ├── models/                      # Eğitilmiş modeller (git'e girmez — bkz. "Modeller")
 ├── tests/                       # pytest testleri
 ├── .github/workflows/tests.yml  # CI (modelsiz testler)
-├── Dockerfile                   # Hugging Face Spaces (Docker SDK) imajı
+├── Dockerfile                   # Docker imajı (gunicorn, port 7860)
 ├── requirements.txt             # Çalışma zamanı bağımlılıkları (sabit sürümler)
 └── requirements-dev.txt         # Test + notebook/eğitim bağımlılıkları
 ```
@@ -248,7 +246,7 @@ pip install -r requirements.txt
 
 ### 2. Modeller
 
-Eğitilmiş modeller (~540 MB) git'te tutulmaz. Ya `./models` klasörüne koyun:
+Eğitilmiş modeller (~540 MB) **yayımlanmamıştır**: git'te tutulmazlar ve `graph_features.csv` Enron veri setindeki gerçek e-posta adreslerini içerir. Uygulamayı çalıştırmak için modelleri notebook'larla yeniden üretip (bkz. [`data/README.md`](data/README.md)) `./models` klasörüne koyun:
 
 ```
 models/
@@ -264,7 +262,7 @@ models/
 └── graph_features.csv
 ```
 
-…ya da `HF_MODEL_REPO` değişkenini ayarlayın; modeller ilk açılışta Hugging Face Hub'dan indirilir: HF_MODEL_REPO_LINKI_EKLENECEK
+Modelleri kendi Hugging Face model reponuzda tutuyorsanız `HF_MODEL_REPO` değişkenini (repo gizliyse `HF_TOKEN`'ı da) ayarlayın; eksik dosyalar ilk açılışta indirilir.
 
 ### 3. Çalıştırma
 
@@ -289,11 +287,11 @@ docker build -t mailguard .
 # yerel modellerle
 docker run -p 7860:7860 -v "$(pwd)/models:/app/models:ro" mailguard
 
-# ya da modelleri Hugging Face Hub'dan indirerek
-docker run -p 7860:7860 -e HF_MODEL_REPO=<kullanici>/<model-repo> mailguard
+# ya da modelleri kendi Hugging Face model reponuzdan indirerek
+docker run -p 7860:7860 -e HF_MODEL_REPO=<kullanici>/<model-repo> -e HF_TOKEN=<okuma-tokeni> mailguard
 ```
 
-İmaj `gunicorn`'u tek worker ile çalıştırır (modeller yalnızca bir kez yüklenir); Hugging Face Space'te de aynı imaj kullanılır.
+İmaj `gunicorn`'u tek worker ile çalıştırır, böylece modeller yalnızca bir kez yüklenir; konteyner boştayken yaklaşık 0.5 GB, yük altında yaklaşık 0.8 GB bellek kullanır.
 
 ### Notebook'ları çalıştırma (Google Colab)
 
@@ -419,7 +417,7 @@ Testler API'yi (`/health`, girdi doğrulama, toplu analiz sınırları), dil tes
 - **Nigerian Fraud türü** uygulamada anahtar kelimeye dayalıdır; NB2'deki 0.96 sınıf eşiği yalnızca bir değerlendirme sonucudur.
 - **Bilinmeyen göndericiler:** Enron ağında olmayan göndericiler için CEO Fraud analizi yalnızca NLP özellikleriyle yapılır ve anomali kontrolü yapılmaz.
 - DistilBERT **256 token**'dan uzun e-postaları kırpar.
-- Hugging Face Spaces'in ücretsiz CPU sunucusunda yanıtlar GPU'ya göre daha yavaştır (bir dizüstü bilgisayar CPU'sunda ısınmadan sonra İngilizce e-posta başına yaklaşık 0.25 sn; model ısınırken ilk istek daha uzun sürer).
+- CPU'da yanıtlar GPU'ya göre daha yavaştır (bir dizüstü bilgisayar CPU'sunda ısınmadan sonra İngilizce e-posta başına yaklaşık 0.25 sn; model ısınırken ilk istek daha uzun sürer).
 
 ## Gelecek Çalışmalar
 
@@ -443,7 +441,7 @@ Testler API'yi (`/health`, girdi doğrulama, toplu analiz sınırları), dil tes
 | `nltk` | Lemmatization (WordNet) |
 | `langdetect` | Dil tespiti |
 | `flask` + `flask-cors` + `gunicorn` | REST API ve web sunucusu |
-| `huggingface_hub` | Modelleri Hugging Face Hub'dan indirme |
+| `huggingface_hub` | Hugging Face model reposundan isteğe bağlı model indirme |
 | `pandas` / `numpy` | Veri işleme |
 | `matplotlib` / `seaborn` / `wordcloud` | Grafikler (notebook'lar) |
 

@@ -6,10 +6,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![tests](https://github.com/Ebrudx/mailguard/actions/workflows/tests.yml/badge.svg)](https://github.com/Ebrudx/mailguard/actions/workflows/tests.yml)
 
-**Live demo:** SPACE_LINKI_EKLENECEK
-
-<!-- Demo GIF: add assets/demo.gif and uncomment the line below -->
-<!-- ![MailGuard demo](assets/demo.gif) -->
+<!-- Demo GIF: save the recording as assets/demo.gif and uncomment the line below -->
+<!-- <p align="center"><img src="assets/demo.gif" alt="MailGuard web interface analyzing a phishing email" width="800"></p> -->
 
 🇹🇷 Türkçe: [README.tr.md](README.tr.md)
 
@@ -19,7 +17,7 @@ Computer Engineering graduation project — Nevşehir Hacı Bektaş Veli Univers
 
 ## Project Overview
 
-MailGuard is an end-to-end system that detects three types of email attacks. Models were developed in four Google Colab notebooks; the trained models are served by a standalone Flask application with a single-page web interface that runs locally, in Docker, or on Hugging Face Spaces.
+MailGuard is an end-to-end system that detects three types of email attacks. Models were developed in four Google Colab notebooks; the trained models are served by a standalone Flask application with a single-page web interface that runs locally or in Docker.
 
 | Threat | Method | Test result |
 |---|---|---|
@@ -51,7 +49,7 @@ MailGuard/
 ├── models/                      # Trained models (not in git — see "Models")
 ├── tests/                       # pytest suite
 ├── .github/workflows/tests.yml  # CI (model-free tests)
-├── Dockerfile                   # Hugging Face Spaces (Docker SDK) image
+├── Dockerfile                   # Docker image (gunicorn, port 7860)
 ├── requirements.txt             # Runtime dependencies (pinned)
 └── requirements-dev.txt         # Tests + notebook/training dependencies
 ```
@@ -250,7 +248,7 @@ pip install -r requirements.txt
 
 ### 2. Models
 
-The trained models (~540 MB) are not stored in git. Either place them in `./models`:
+The trained models (~540 MB) are **not published**: they are not stored in git, and `graph_features.csv` contains real email addresses from the Enron corpus. To run the application, reproduce them with the notebooks (see [`data/README.md`](data/README.md)) and place them in `./models`:
 
 ```
 models/
@@ -266,7 +264,7 @@ models/
 └── graph_features.csv
 ```
 
-…or set `HF_MODEL_REPO` and they will be downloaded from the Hugging Face Hub on first start: HF_MODEL_REPO_LINKI_EKLENECEK
+If you keep the models in your own Hugging Face model repository, set `HF_MODEL_REPO` (and `HF_TOKEN` for a private repository) and missing files are downloaded on first start.
 
 ### 3. Run
 
@@ -291,11 +289,11 @@ docker build -t mailguard .
 # with local models
 docker run -p 7860:7860 -v "$(pwd)/models:/app/models:ro" mailguard
 
-# or download models from the Hugging Face Hub
-docker run -p 7860:7860 -e HF_MODEL_REPO=<user>/<model-repo> mailguard
+# or download models from your own Hugging Face model repo
+docker run -p 7860:7860 -e HF_MODEL_REPO=<user>/<model-repo> -e HF_TOKEN=<read-token> mailguard
 ```
 
-The image runs `gunicorn` with a single worker (so the models are loaded only once) and is the same image used for the Hugging Face Space.
+The image runs `gunicorn` with a single worker so the models are loaded only once; the container uses about 0.5 GB of RAM when idle and about 0.8 GB under load.
 
 ### Running the notebooks (Google Colab)
 
@@ -421,7 +419,7 @@ Tests cover the API (`/health`, input validation, batch limits), language detect
 - **The Nigerian Fraud type is keyword-based** in the application; the 0.96 class threshold from NB2 is an evaluation result only.
 - **Unknown senders:** for senders not in the Enron graph, CEO Fraud analysis uses NLP features only and no anomaly check is performed.
 - DistilBERT truncates emails longer than **256 tokens**.
-- On the free CPU tier of Hugging Face Spaces, responses are slower than on a GPU (about 0.25 s per English email after warm-up on a laptop CPU; the first request takes longer while the model warms up).
+- On a CPU, responses are slower than on a GPU (about 0.25 s per English email after warm-up on a laptop CPU; the first request takes longer while the model warms up).
 
 ## Future Work
 
@@ -445,7 +443,7 @@ Tests cover the API (`/health`, input validation, batch limits), language detect
 | `nltk` | Lemmatization (WordNet) |
 | `langdetect` | Language detection |
 | `flask` + `flask-cors` + `gunicorn` | REST API and web server |
-| `huggingface_hub` | Downloading models from the Hugging Face Hub |
+| `huggingface_hub` | Optional model download from a Hugging Face model repository |
 | `pandas` / `numpy` | Data processing |
 | `matplotlib` / `seaborn` / `wordcloud` | Plots (notebooks) |
 

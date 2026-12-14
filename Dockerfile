@@ -1,4 +1,4 @@
-# MailGuard — Hugging Face Spaces (Docker SDK) imajı
+# MailGuard — Docker imajı
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -12,14 +12,14 @@ COPY requirements.txt .
 RUN pip install --upgrade pip && pip install -r requirements.txt \
     && python -m nltk.downloader -d /usr/share/nltk_data wordnet
 
-# Hugging Face Spaces konteyneri UID 1000 ile çalıştırır
+# Root olmayan kullanıcı (UID 1000)
 RUN useradd -m -u 1000 user
 COPY --chown=user app/ ./app/
 RUN mkdir -p /app/models && chown user /app/models
 USER user
 
-# Modeller /app/models'ta yoksa HF_MODEL_REPO'dan indirilir (Space ayarlarında
-# değişken olarak tanımlayın; repo gizliyse HF_TOKEN secret'ı da gerekir).
+# Modeller /app/models'ta yoksa HF_MODEL_REPO'dan indirilir (ortam değişkeni
+# olarak verin; repo gizliyse HF_TOKEN da gerekir).
 ENV MODELS_DIR=/app/models \
     HF_HOME=/home/user/.cache/huggingface \
     PORT=7860
