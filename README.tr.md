@@ -215,12 +215,17 @@ Ham veri setleri bu repoda **yer almaz**. İndirme talimatları ve beklenen klas
 
 | Veri seti | Kaynak | Satır | İçerik | Kullanım |
 |---|---|---|---|---|
-| Enron Email Dataset (`emails.csv`) | LINK_EKLENECEK | 517,401 | Gerçek kurumsal e-postalar | Normal sınıf + CEO Fraud + graf analizi |
-| Phishing Email Dataset (`phishing_email.csv`) | LINK_EKLENECEK | 82,486 | 42,891 phishing / 39,595 normal | Phishing |
-| Nazario (`Nazario.csv`) | LINK_EKLENECEK | 1,565 | Tamamı phishing | Phishing |
-| Nigerian Fraud (`Nigerian_Fraud.csv`) | LINK_EKLENECEK | 3,332 | Tamamı 419 dolandırıcılığı | Nigerian Fraud |
+| Enron Email Dataset (`emails.csv`) | [Kaggle](https://www.kaggle.com/datasets/wcukierski/enron-email-dataset) | 517,401 | Gerçek kurumsal e-postalar | Normal sınıf + CEO Fraud + graf analizi |
+| Phishing Email Dataset (`phishing_email.csv`) | [Kaggle](https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset) | 82,486 | 42,891 phishing / 39,595 normal | Phishing |
+| Nazario (`Nazario.csv`) | [Kaggle](https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset) | 1,565 | Tamamı phishing | Phishing |
+| Nigerian Fraud (`Nigerian_Fraud.csv`) | [Kaggle](https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset) | 3,332 | Tamamı 419 dolandırıcılığı | Nigerian Fraud |
 
-Lisanslar: LİSANS_EKLENECEK
+Phishing, Nazario ve Nigerian Fraud dosyalarının üçü de birçok açık e-posta veri setini bir araya getiren aynı Kaggle koleksiyonundan gelir.
+
+**Lisanslar (Kaggle'da belirtildiği şekliyle):** phishing e-posta koleksiyonu **CC BY-SA 4.0** lisansıyla yayımlanmıştır; Enron veri seti **"Data files © Original Authors"** olarak listelenmiştir. Koleksiyondaki orijinal veri setlerinin kendi kullanım koşulları olabilir.
+
+**Phishing e-posta koleksiyonunun yazarlarının istediği atıf:**
+> Al-Subaiey, A., Al-Thani, M., Alam, N. A., Antora, K. F., Khandakar, A., & Zaman, S. A. U. (2024). *Novel Interpretable and Robust Web-based AI Platform for Phishing Email Detection.* arXiv:2405.11619. https://arxiv.org/abs/2405.11619
 
 ### İşleme özeti (NB1)
 - **Ham → temizlik sonrası:** 604,784 → **319,681** e-posta (temizlik sonrası 20 karakterden kısa metinler ve tekrarlar kaldırıldı).

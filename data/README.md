@@ -12,10 +12,14 @@ This folder only contains this description and [`sample_emails.csv`](sample_emai
 
 | File | Dataset | Source | License |
 |---|---|---|---|
-| `emails.csv` | Enron Email Dataset | LINK_EKLENECEK | LİSANS_EKLENECEK |
-| `phishing_email.csv` | Phishing Email Dataset | LINK_EKLENECEK | LİSANS_EKLENECEK |
-| `Nazario.csv` | Nazario phishing corpus | LINK_EKLENECEK | LİSANS_EKLENECEK |
-| `Nigerian_Fraud.csv` | Nigerian (419) fraud emails | LINK_EKLENECEK | LİSANS_EKLENECEK |
+| `emails.csv` | Enron Email Dataset | [Kaggle](https://www.kaggle.com/datasets/wcukierski/enron-email-dataset) | Data files © Original Authors |
+| `phishing_email.csv` | Phishing Email Dataset | [Kaggle](https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset) | CC BY-SA 4.0 |
+| `Nazario.csv` | Nazario phishing corpus | [Kaggle](https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset) | CC BY-SA 4.0 |
+| `Nigerian_Fraud.csv` | Nigerian (419) fraud emails | [Kaggle](https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset) | CC BY-SA 4.0 |
+
+`phishing_email.csv`, `Nazario.csv` and `Nigerian_Fraud.csv` are files of the same Kaggle collection; licenses are as listed on Kaggle, and the original corpora in the collection may have their own terms. Its authors ask that you cite:
+
+> Al-Subaiey, A., Al-Thani, M., Alam, N. A., Antora, K. F., Khandakar, A., & Zaman, S. A. U. (2024). *Novel Interpretable and Robust Web-based AI Platform for Phishing Email Detection.* arXiv:2405.11619. https://arxiv.org/abs/2405.11619
 
 ## 2. Where to put the files
 

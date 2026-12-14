@@ -217,12 +217,17 @@ The raw datasets are **not included** in this repository. Download instructions 
 
 | Dataset | Source | Rows | Content | Used for |
 |---|---|---|---|---|
-| Enron Email Dataset (`emails.csv`) | LINK_EKLENECEK | 517,401 | Real corporate emails | Normal class + CEO Fraud + graph analysis |
-| Phishing Email Dataset (`phishing_email.csv`) | LINK_EKLENECEK | 82,486 | 42,891 phishing / 39,595 normal | Phishing |
-| Nazario (`Nazario.csv`) | LINK_EKLENECEK | 1,565 | All phishing | Phishing |
-| Nigerian Fraud (`Nigerian_Fraud.csv`) | LINK_EKLENECEK | 3,332 | All 419 / advance-fee fraud | Nigerian Fraud |
+| Enron Email Dataset (`emails.csv`) | [Kaggle](https://www.kaggle.com/datasets/wcukierski/enron-email-dataset) | 517,401 | Real corporate emails | Normal class + CEO Fraud + graph analysis |
+| Phishing Email Dataset (`phishing_email.csv`) | [Kaggle](https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset) | 82,486 | 42,891 phishing / 39,595 normal | Phishing |
+| Nazario (`Nazario.csv`) | [Kaggle](https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset) | 1,565 | All phishing | Phishing |
+| Nigerian Fraud (`Nigerian_Fraud.csv`) | [Kaggle](https://www.kaggle.com/datasets/naserabdullahalam/phishing-email-dataset) | 3,332 | All 419 / advance-fee fraud | Nigerian Fraud |
 
-Licenses: LİSANS_EKLENECEK
+The phishing, Nazario and Nigerian Fraud files all come from the same Kaggle collection, which compiles several public email corpora.
+
+**Licenses (as listed on Kaggle):** the phishing email collection is released under **CC BY-SA 4.0**; the Enron dataset is listed as **"Data files © Original Authors"**. The original corpora included in the collection may have their own terms.
+
+**Citation requested by the authors of the phishing email collection:**
+> Al-Subaiey, A., Al-Thani, M., Alam, N. A., Antora, K. F., Khandakar, A., & Zaman, S. A. U. (2024). *Novel Interpretable and Robust Web-based AI Platform for Phishing Email Detection.* arXiv:2405.11619. https://arxiv.org/abs/2405.11619
 
 ### Processing summary (NB1)
 - **Raw → cleaned:** 604,784 → **319,681** emails (texts shorter than 20 characters after cleaning and duplicates removed).
