@@ -82,7 +82,7 @@ Her e-posta (konu + gövde) diline göre yönlendirilir:
 TF-IDF ve DistilBERT modelleri İngilizce veri setleriyle eğitildiği için Türkçe e-postalar bu modellere gönderilmez. Dolayısıyla "Türkçe desteği", eğitilmiş bir Türkçe model değil, **kural tabanlı** analiz anlamına gelir.
 
 ### Saldırı tespiti ve saldırı türü
-İngilizce akışta **e-postanın saldırı olup olmadığına** ML ensemble'ı karar verir; **gösterilen saldırı türü** ise ayrı sinyallerden gelir:
+İngilizce akışta **e-postanın saldırı olup olmadığına** ML ensemble'ı karar verir; **gösterilen saldırı türü** ise şu anda **ensemble'ın kararından bağımsız** değerlendirilen ayrı sinyallerden gelir: yüksek bir Nigerian anahtar kelime skoru, ensemble saldırı tespit etmese bile türü *Nigerian Fraud* yapar (ve genel skoru yükseltir).
 
 ```
 E-posta (EN)
@@ -434,6 +434,8 @@ Testler API'yi (`/health`, girdi doğrulama, toplu analiz sınırları), dil tes
 - **CEO Fraud modeli gerçek girdide:** eğitim özellikleri başlıklar dahil ham Enron mesajları üzerinden hesaplandı, uygulama ise yalnızca konu + gövde alır. İngilizce örnek CEO Fraud e-postalarında modelin olasılığı 0.03–0.26 arasında kalıyor (eşik 0.899); bu nedenle İngilizce CEO tarzı e-postalar genellikle ensemble tarafından *saldırı* olarak yakalanır ya da şüpheli olarak işaretlenir, ancak nadiren *CEO Fraud* olarak etiketlenir.
 - **Türkçe e-postalar eğitilmiş bir modelle değil, kural tabanlı sistemle analiz edilir**; ML modelleri İngilizce veriyle eğitildi. Türkçe'ye özgü karakter içermeyen Türkçe metinler başka bir dil olarak algılanabilir.
 - **Nigerian Fraud türü** uygulamada anahtar kelimeye dayalıdır; NB2'deki 0.96 sınıf eşiği yalnızca bir değerlendirme sonucudur.
+- **Nigerian Fraud anahtar kelime kuralları geniş kapsamlıdır.** İngilizce Nigerian anahtar kelime skoru oldukça genel kelimeler (ör. *fund*, *transfer*, *million*, *commission*) üzerinde alt dize eşleşmesi kullanır; bu yüzden zararsız finans e-postaları, ML ensemble'ı saldırı tespit etmese bile orta düzeyde genel skor ve *Nigerian Fraud* türü alabilir (ör. *"refund"*, *"fund"* ile eşleşir). Tür şu anda ensemble'ın kararından bağımsız olarak atanır.
+- **Türkçe kurallar alt dize eşleşmesi kullanır.** Türkçe kural tabanlı skorda kısa anahtar kelimeler başka kelimelerin içinde de eşleşir (ör. *sırasında* içindeki *sır*, *defter* içindeki *eft*); bu yüzden bazı zararsız Türkçe cümleler *ORTA RİSK* alabilir. Arayüz uyarıları, Türkçe ekler nedeniyle yalnızca anahtar kelimenin başında kelime sınırı arar: bu, *defter* içindeki *eft*'in uyarı üretmesini engeller, ancak *sırasında* içindeki *sır* hâlâ gizlilik uyarısı üretir. Skor henüz kelime sınırı kullanmıyor.
 - **Bilinmeyen göndericiler:** Enron ağında olmayan göndericiler için CEO Fraud analizi yalnızca NLP özellikleriyle yapılır ve anomali kontrolü yapılmaz.
 - DistilBERT **256 token**'dan uzun e-postaları kırpar.
 - CPU'da yanıtlar GPU'ya göre daha yavaştır (bir dizüstü bilgisayar CPU'sunda ısınmadan sonra İngilizce e-posta başına yaklaşık 0.25 sn; model ısınırken ilk istek daha uzun sürer).
@@ -444,6 +446,7 @@ Testler API'yi (`/health`, girdi doğrulama, toplu analiz sınırları), dil tes
 - NB1'deki gönderici/konu ayrıştırmasını düzeltmek, özellikleri yalnızca e-posta gövdesi üzerinden hesaplamak ve graf özelliklerinin gerçek katkısını ölçmek için **CEO Fraud modelini gerçek graf özellikleriyle yeniden eğitmek**.
 - Türkçe e-postalar için bir **ML modeli** eğitmek (ör. Türkçe phishing verisiyle Türkçe veya çok dilli bir transformer).
 - Anahtar kelimeye dayalı Nigerian türü tespitini, saldırı türü için bir **ML sınıflandırıcısıyla** değiştirmek.
+- Nigerian ve Türkçe anahtar kelime kurallarındaki alt dize eşleşmesini kelime sınırlı eşleşmeyle değiştirmek ve Nigerian türünü yalnızca ensemble saldırı tespit ettiğinde atamak.
 
 ---
 

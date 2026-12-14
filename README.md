@@ -82,7 +82,7 @@ Each email (subject + body) is routed by language:
 The TF-IDF and DistilBERT models were trained on English-language datasets, so Turkish emails are not sent to them. "Turkish support" therefore means **rule-based** analysis, not a trained Turkish model.
 
 ### Attack detection vs. attack type
-In the English pipeline, **whether an email is an attack** is decided by the ML ensemble; **which type** is shown depends on separate signals:
+In the English pipeline, **whether an email is an attack** is decided by the ML ensemble; **which type** is shown depends on separate signals that are currently evaluated **independently of the ensemble's decision**: a high Nigerian keyword score sets the type to *Nigerian Fraud* (and raises the overall score) even when the ensemble detects no attack.
 
 ```
 Email (EN)
@@ -436,6 +436,8 @@ Tests cover the API (`/health`, input validation, batch limits), language detect
 - **CEO Fraud model on real input:** the training features were computed on raw Enron messages including headers, while the app only receives subject + body. On the English sample CEO fraud emails the model's probability stays between 0.03 and 0.26 (threshold 0.899), so English CEO-style emails are usually caught as an *attack* by the ensemble (or flagged as suspicious) but are rarely labeled *CEO Fraud*.
 - **Turkish emails are analyzed by a rule-based system**, not a trained model; the ML models were trained on English data. Turkish texts without Turkish-specific characters may be misdetected as another language.
 - **The Nigerian Fraud type is keyword-based** in the application; the 0.96 class threshold from NB2 is an evaluation result only.
+- **Nigerian Fraud keyword rules are broad.** The English Nigerian keyword score uses substring matching on fairly general words (e.g. *fund*, *transfer*, *million*, *commission*), so benign financial emails can receive a medium overall score and the *Nigerian Fraud* type even when the ML ensemble does not detect an attack (e.g. *"refund"* matches *"fund"*). The type is currently assigned independently of the ensemble's decision.
+- **Turkish rules use substring matching.** In the Turkish rule-based score, short keywords also match inside other words (e.g. *sır* in *sırasında*, *eft* in *defter*), so some benign Turkish sentences can be rated *ORTA RİSK*. Interface flags only require a word boundary at the start of a keyword (to allow Turkish suffixes): this stops *eft* in *defter* from raising a flag, but *sır* in *sırasında* still raises the secrecy flag. The score does not use word boundaries yet.
 - **Unknown senders:** for senders not in the Enron graph, CEO Fraud analysis uses NLP features only and no anomaly check is performed.
 - DistilBERT truncates emails longer than **256 tokens**.
 - On a CPU, responses are slower than on a GPU (about 0.25 s per English email after warm-up on a laptop CPU; the first request takes longer while the model warms up).
@@ -446,6 +448,7 @@ Tests cover the API (`/health`, input validation, batch limits), language detect
 - Fix sender/subject parsing in NB1, compute features on the email body only, and **retrain the CEO Fraud model with real graph features** to measure their actual contribution.
 - Train an **ML model for Turkish** emails (e.g. a Turkish or multilingual transformer on Turkish phishing data).
 - Replace the keyword-based Nigerian type detection with an **ML classifier** for the attack type.
+- Replace substring matching in the Nigerian and Turkish keyword rules with word-boundary matching, and assign the Nigerian type only when the ensemble detects an attack.
 
 ---
 
