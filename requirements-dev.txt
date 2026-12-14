@@ -1,0 +1,20 @@
+# Geliştirme, test ve eğitim notebook'ları için ek paketler
+# Kurulum: pip install -r requirements-dev.txt
+-r requirements.txt
+
+# Test
+pytest==9.2.0
+
+# Eğitim notebook'ları (Google Colab'da kullanıldı).
+# Colab'daki tam sürümler kaydedilmediği için sabitlenmedi.
+matplotlib
+seaborn
+wordcloud
+tqdm
+datasets          # NB2 — DistilBERT fine-tuning
+accelerate        # NB2 — transformers Trainer
+imbalanced-learn  # NB3 — SMOTE
+xgboost           # NB3 — CEO Fraud karşılaştırma modeli
+networkx          # NB3 — Enron iletişim ağı
+pyvis             # NB3 — ağ görselleştirmesi
+shap              # NB3 — açıklanabilirlik

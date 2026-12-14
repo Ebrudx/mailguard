@@ -1,0 +1,23 @@
+# MailGuard web uygulaması — çalışma zamanı bağımlılıkları
+# Kurulum: pip install -r requirements.txt
+# Torch CPU sürümü PyTorch'un CPU paket deposundan gelir (Linux/Windows).
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Web sunucusu
+Flask==3.1.3
+flask-cors==6.0.5
+gunicorn==27.0.1          # yalnızca Linux/Docker; Windows'ta python app/app.py kullanın
+python-dotenv==1.2.4
+
+# Modeller
+torch==2.15.0+cpu
+transformers==5.24.1      # distilbert_phishing/config.json bu sürümle kaydedildi
+scikit-learn==1.6.1       # .pkl dosyaları bu sürümle kaydedildi — değiştirmeyin
+numpy==2.2.6
+pandas==3.1.2
+joblib==1.6.0
+huggingface_hub==2.7.0    # modelleri HF Hub'dan indirmek için
+
+# NLP
+nltk==3.10.4              # WordNet lemmatizer
+langdetect==1.0.9
