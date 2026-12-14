@@ -98,7 +98,7 @@ Email (EN)
 overall threat score = max(attack prob., CEO prob. × 0.9, Nigerian score × 0.85)
 ```
 
-- The phishing model was trained as a **binary attack detector** (normal vs. phishing **or** Nigerian fraud), so it also scores Nigerian emails high. The Nigerian keyword score does **not** lower that probability; it only labels the attack type.
+- The phishing model was trained as a **binary attack detector** (normal vs. phishing **or** Nigerian fraud), so it also scores Nigerian emails high. The Nigerian keyword score does **not** lower that probability; it sets the attack type and contributes to the overall score as `Nigerian score × 0.85` (see the formula above).
 - The class-specific Nigerian threshold from NB2 (0.96) is used **only for evaluation** and is not used by the application.
 - Ensemble weights and thresholds are read from `models/ensemble_weights.json` and `models/optimal_thresholds.json`; both were selected on the validation set.
 

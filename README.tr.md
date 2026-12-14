@@ -98,7 +98,7 @@ E-posta (EN)
 genel tehdit skoru = max(saldırı olasılığı, CEO olasılığı × 0.9, Nigerian skoru × 0.85)
 ```
 
-- Phishing modeli **ikili saldırı dedektörü** olarak eğitildi (normal / phishing **veya** Nigerian fraud); bu yüzden Nigerian e-postalara da yüksek skor verir. Nigerian anahtar kelime skoru bu olasılığı **düşürmez**, yalnızca saldırı türünü etiketler.
+- Phishing modeli **ikili saldırı dedektörü** olarak eğitildi (normal / phishing **veya** Nigerian fraud); bu yüzden Nigerian e-postalara da yüksek skor verir. Nigerian anahtar kelime skoru bu olasılığı **düşürmez**, saldırı türünü belirler ve genel skora `Nigerian skoru × 0.85` olarak katılır (yukarıdaki formüle bakınız).
 - NB2'deki Nigerian sınıf bazlı eşiği (0.96) **yalnızca değerlendirme amaçlıdır**; uygulamada kullanılmaz.
 - Ensemble ağırlıkları ve eşikler `models/ensemble_weights.json` ve `models/optimal_thresholds.json` dosyalarından okunur; ikisi de validation setinde seçildi.
 
