@@ -6,8 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![tests](https://github.com/Ebrudx/mailguard/actions/workflows/tests.yml/badge.svg)](https://github.com/Ebrudx/mailguard/actions/workflows/tests.yml)
 
-<!-- Demo GIF: save the recording as assets/demo.gif and uncomment the line below -->
-<!-- <p align="center"><img src="assets/demo.gif" alt="MailGuard web interface analyzing a phishing email" width="800"></p> -->
+<p align="center"><img src="assets/screenshot_result.png" alt="MailGuard result for a phishing email: 100% critical threat, attack type Phishing" width="750"></p>
 
 🇹🇷 Türkçe: [README.tr.md](README.tr.md)
 
@@ -30,6 +29,21 @@ Please read [Architecture](#architecture) and [Known Limitations](#known-limitat
 
 ---
 
+## Screenshots
+
+The web interface is in Turkish. From left to right: the start page with short explanations of each attack type, an English phishing email being analyzed, the result with the overall threat score and attack type, and the detected warning flags, NLP features and recommended actions.
+
+<p align="center">
+  <img src="assets/screenshot_home.png" alt="Start page with information cards about phishing, CEO fraud and Nigerian fraud" width="48%">
+  <img src="assets/screenshot_input.png" alt="Analysis form filled with a phishing email" width="48%">
+</p>
+<p align="center">
+  <img src="assets/screenshot_result.png" alt="Result: 100% critical threat, attack type Phishing, with phishing, Nigerian fraud and CEO fraud cards" width="48%">
+  <img src="assets/screenshot_details.png" alt="Detected warning flags, NLP feature values and recommended actions" width="48%">
+</p>
+
+---
+
 ## Project Structure
 
 ```
@@ -44,7 +58,7 @@ MailGuard/
 │   ├── 02_phishing_detection.ipynb
 │   ├── 03_ceo_fraud_graph_analysis.ipynb
 │   └── 04_api_web_interface.ipynb
-├── assets/                      # Plots exported from the notebooks
+├── assets/                      # Plots exported from the notebooks, screenshots
 ├── data/                        # Dataset instructions + sample_emails.csv (raw data not included)
 ├── models/                      # Trained models (not in git — see "Models")
 ├── tests/                       # pytest suite

@@ -6,8 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![tests](https://github.com/Ebrudx/mailguard/actions/workflows/tests.yml/badge.svg)](https://github.com/Ebrudx/mailguard/actions/workflows/tests.yml)
 
-<!-- Demo GIF: kaydı assets/demo.gif olarak kaydedip aşağıdaki satırın yorumunu kaldırın -->
-<!-- <p align="center"><img src="assets/demo.gif" alt="MailGuard web arayüzü bir phishing e-postasını analiz ediyor" width="800"></p> -->
+<p align="center"><img src="assets/screenshot_result.png" alt="Bir phishing e-postası için MailGuard sonucu: %100 kritik tehdit, saldırı türü Phishing" width="750"></p>
 
 🇬🇧 English: [README.md](README.md)
 
@@ -30,6 +29,21 @@ Bu rakamları yorumlamadan önce lütfen [Mimari](#mimari) ve [Bilinen Kısıtla
 
 ---
 
+## Ekran Görüntüleri
+
+Soldan sağa: saldırı türlerini kısaca açıklayan başlangıç sayfası, analiz edilen İngilizce bir phishing e-postası, genel tehdit skoru ve saldırı türünü gösteren sonuç ekranı, tespit edilen uyarılar, NLP özellikleri ve öneriler.
+
+<p align="center">
+  <img src="assets/screenshot_home.png" alt="Phishing, CEO fraud ve Nigerian fraud bilgi kartlarıyla başlangıç sayfası" width="48%">
+  <img src="assets/screenshot_input.png" alt="Phishing e-postasıyla doldurulmuş analiz formu" width="48%">
+</p>
+<p align="center">
+  <img src="assets/screenshot_result.png" alt="Sonuç: %100 kritik tehdit, saldırı türü Phishing; phishing, Nigerian fraud ve CEO fraud kartları" width="48%">
+  <img src="assets/screenshot_details.png" alt="Tespit edilen uyarılar, NLP özellik değerleri ve öneriler" width="48%">
+</p>
+
+---
+
 ## Proje Yapısı
 
 ```
@@ -44,7 +58,7 @@ MailGuard/
 │   ├── 02_phishing_detection.ipynb
 │   ├── 03_ceo_fraud_graph_analysis.ipynb
 │   └── 04_api_web_interface.ipynb
-├── assets/                      # Notebook'lardan alınan grafikler
+├── assets/                      # Notebook'lardan alınan grafikler, ekran görüntüleri
 ├── data/                        # Veri seti açıklamaları + sample_emails.csv (ham veri yok)
 ├── models/                      # Eğitilmiş modeller (git'e girmez — bkz. "Modeller")
 ├── tests/                       # pytest testleri
