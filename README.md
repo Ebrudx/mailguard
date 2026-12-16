@@ -1,6 +1,6 @@
 # MailGuard — AI-Powered Email Security System
 
-> Detects phishing, Nigerian (419) fraud and CEO fraud / BEC in English and Turkish emails using a DistilBERT + TF-IDF ensemble, NLP features and Enron communication-graph anomaly detection.
+> Detects phishing, Nigerian (419) fraud and CEO fraud / BEC in emails. English emails are analyzed with a DistilBERT + TF-IDF ensemble, NLP features and Enron communication-graph anomaly detection; Turkish emails with a rule-based system.
 
 [![Python](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)

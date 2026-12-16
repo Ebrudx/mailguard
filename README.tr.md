@@ -1,6 +1,6 @@
 # MailGuard — Yapay Zeka Destekli E-Posta Güvenlik Sistemi
 
-> İngilizce ve Türkçe e-postalarda phishing, Nigerian (419) dolandırıcılığı ve CEO Fraud / BEC saldırılarını DistilBERT + TF-IDF ensemble modeli, NLP özellikleri ve Enron iletişim ağı üzerinde anomali tespitiyle belirler.
+> E-postalarda phishing, Nigerian (419) dolandırıcılığı ve CEO Fraud / BEC saldırılarını tespit eder. İngilizce e-postalar DistilBERT + TF-IDF ensemble modeli, NLP özellikleri ve Enron iletişim ağı üzerinde anomali tespitiyle, Türkçe e-postalar ise kural tabanlı bir sistemle analiz edilir.
 
 [![Python](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
